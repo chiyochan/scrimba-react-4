@@ -1,0 +1,140 @@
+{
+  "name": "Example Application Design",
+  "description": "Workflow automation platform with context-based approvals and integrations.",
+  "model": {
+    "people": [
+      {
+        "id": "business_analyst",
+        "name": "Business Analyst",
+        "description": "Configures workflows and monitors process performance.",
+        "tags": "Persona"
+      },
+      {
+        "id": "system_admin",
+        "name": "System Administrator",
+        "description": "Manages integrations, users, and system settings.",
+        "tags": "Persona"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "id": "workflow_engine",
+        "name": "Workflow Engine",
+        "description": "Executes configured business processes.",
+        "tags": "Core System",
+        "containers": [
+          {
+            "id": "api_service",
+            "name": "API Service",
+            "technology": "Node.js",
+            "description": "Exposes APIs for workflow configuration and execution.",
+            "components": [
+              {
+                "id": "request_handler",
+                "name": "Request Handler",
+                "description": "Validates and routes incoming API calls."
+              },
+              {
+                "id": "workflow_executor",
+                "name": "Workflow Executor",
+                "description": "Orchestrates workflow steps and state transitions."
+              }
+            ]
+          },
+          {
+            "id": "database",
+            "name": "Database",
+            "technology": "PostgreSQL",
+            "description": "Stores process data, configuration, and user state.",
+            "components": [
+              {
+                "id": "schema_manager",
+                "name": "Schema Manager",
+                "description": "Defines entities and relationships in the data model."
+              },
+              {
+                "id": "query_layer",
+                "name": "Query Layer",
+                "description": "Abstracts SQL access for other services."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "crm_integration",
+        "name": "CRM Integration",
+        "description": "External system providing customer data via REST APIs.",
+        "tags": "External System",
+        "containers": [
+          {
+            "id": "sync_module",
+            "name": "Sync Module",
+            "description": "Syncs customer data between CRM and workflow system."
+          },
+          {
+            "id": "error_handler",
+            "name": "Error Handler",
+            "description": "Logs and retries failed sync operations."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "sourceId": "business_analyst",
+        "destinationId": "api_service",
+        "description": "Configures workflows and triggers executions."
+      },
+      {
+        "sourceId": "api_service",
+        "destinationId": "crm_integration",
+        "description": "Sends and receives customer data from CRM."
+      },
+      {
+        "sourceId": "api_service",
+        "destinationId": "database",
+        "description": "Persists process states and configurations."
+      },
+      {
+        "sourceId": "system_admin",
+        "destinationId": "api_service",
+        "description": "Manages integrations and security controls."
+      }
+    ]
+  },
+  "views": {
+    "systemContextViews": [
+      {
+        "key": "workflow_engine_context",
+        "softwareSystemId": "workflow_engine",
+        "description": "Shows the Workflow Engine in its context.",
+        "include": [
+          "workflow_engine",
+          "business_analyst",
+          "system_admin",
+          "crm_integration"
+        ],
+        "autoLayout": "lr"
+      }
+    ],
+    "containerViews": [
+      {
+        "key": "workflow_engine_containers",
+        "softwareSystemId": "workflow_engine",
+        "description": "Containers within the Workflow Engine.",
+        "include": ["api_service", "database"],
+        "autoLayout": "tb"
+      }
+    ],
+    "componentViews": [
+      {
+        "key": "api_service_components",
+        "containerId": "api_service",
+        "description": "Components inside API Service.",
+        "include": ["request_handler", "workflow_executor"],
+        "autoLayout": "tb"
+      }
+    ]
+  }
+}
