@@ -4,6 +4,12 @@ import SoftwareSystem from "./SoftwareSystem";
 import Container from "./Container";
 import ApplicationComponent from "./ApplicationComponent";
 import People from "./People";
+import RenderMermaid from './MermaidChart';
+
+// Import the system context diagram as text
+import systemContext from '../data/system-context.md?raw'
+import c4Container from '../data/c4-container.md?raw'
+import c4Component from '../data/c4-component.md?raw'
 
 
 export default function ManifestBuilder() { 
@@ -293,6 +299,22 @@ export default function ManifestBuilder() {
                     </li>
                 ))}
             </ul>
+
+              
+      <RenderMermaid 
+        mermaidCode={systemContext}
+        mermaidConfig={{ startOnLoad: true }}
+      />   
+
+      <RenderMermaid 
+        mermaidCode={c4Container}
+        mermaidConfig={{ startOnLoad: true }}
+      />
+
+      <RenderMermaid 
+        mermaidCode={c4Component}
+        mermaidConfig={{ startOnLoad: true }}
+      />
         </section>
     )
 }

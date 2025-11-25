@@ -30,21 +30,7 @@ function App() {
       <ManifestBuilder />
 
 
-  
-      <RenderMermaid 
-        mermaidCode={systemContext}
-        mermaidConfig={{ startOnLoad: true }}
-      />   
 
-      <RenderMermaid 
-        mermaidCode={c4Container}
-        mermaidConfig={{ startOnLoad: true }}
-      />
-
-      <RenderMermaid 
-        mermaidCode={c4Component}
-        mermaidConfig={{ startOnLoad: true }}
-      />
 
 
     </>
