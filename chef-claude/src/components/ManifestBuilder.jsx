@@ -5,6 +5,7 @@ import Container from "./Container";
 import ApplicationComponent from "./ApplicationComponent";
 import People from "./People";
 
+
 export default function ManifestBuilder() { 
     const [manifest, setManifest] = useState(appManifest);
 
